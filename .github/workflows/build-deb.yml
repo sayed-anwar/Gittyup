@@ -41,6 +41,8 @@ jobs:
           echo 'set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Graphical Git client")' >> CPackConfig.cmake
           echo 'set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)' >> CPackConfig.cmake
           cpack -G DEB
+          ls -lh *.deb
+
 
 
 
