@@ -1,0 +1,45 @@
+name: Build Gittyup DEB
+
+on:
+  workflow_dispatch: # Allows you to trigger the build manually with a button
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-latest
+    # Matches your exact local OS environment so libraries align
+    container:
+      image: ubuntu:24.04
+
+    steps:
+      - name: Install build dependencies
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y git cmake ninja-build build-essential pkg-config \
+            qtbase5-dev qttools5-dev qttools5-dev-tools libqt5svg5-dev \
+            libssl-dev libssh2-1-dev libgit2-dev libhunspell-dev \
+            libsecret-1-dev cmark file dpkg-dev
+
+      - name: Checkout Gittyup with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Configure and Build
+        run: |
+          cmake -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/usr
+          cmake --build build -j$(nproc)
+
+      - name: Package as .deb
+        run: |
+          cd build
+          cpack -G DEB
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gittyup-deb
+          path: build/*.deb
