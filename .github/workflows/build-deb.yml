@@ -34,7 +34,10 @@ jobs:
       - name: Package as .deb
         run: |
           cd build
-          cpack -G DEB -D CPACK_DEBIAN_PACKAGE_SHLIBDEPS=ON
+          cpack -G DEB \
+            -D CPACK_DEBIAN_PACKAGE_SHLIBDEPS=ON \
+            -D CPACK_PACKAGE_CONTACT="Gittyup Builder <builder@example.com>"
+
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4
