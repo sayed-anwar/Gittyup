@@ -41,7 +41,13 @@ jobs:
           echo 'set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Graphical Git client")' >> CPackConfig.cmake
           echo 'set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)' >> CPackConfig.cmake
           cpack -G DEB
-          ls -lh *.deb
+          ls -lh pack/*.deb
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gittyup-ubuntu-24.04-amd64
+          path: build/pack/Gittyup-*.deb
 
 
 
